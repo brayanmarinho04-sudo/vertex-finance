@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1425"><title>Vertex Finance</title>
+<style>
+:root{--bg:#0b1425;--panel:#111e32;--panel2:#172740;--line:#263a55;--txt:#edf3fb;--muted:#91a3bb;--blue:#368cf5;--cyan:#28b9c9;--green:#35bd83;--purple:#9470d9;--red:#df7182;--orange:#d99a4b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#1b3150 0,transparent 42%),var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:238px 1fr}.side{background:#0d182a;border-right:1px solid #20334d;padding:21px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 25px}.mark{height:42px;width:42px;border-radius:13px;background:linear-gradient(140deg,#287fe0,#27b5c4);display:grid;place-items:center;color:#071629;font-size:24px;font-weight:1000}.brand strong{font-size:18px}.brand span{color:#62c6d2}.brand small{display:block;color:var(--muted);font-size:11px}.navlabel{font-size:10px;letter-spacing:1.3px;color:#71839c;font-weight:900;padding:12px 12px 7px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;background:transparent;color:#aab9cc;border-radius:11px;text-align:left;font-weight:700}.nav button .ico{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:#1b2b43}.nav button.active{background:#172c49;border-color:#2a4e75;color:white;box-shadow:inset 3px 0 #4b9af4}.nav button.active .ico{background:#286eb2}.sidebottom{margin-top:auto;border:1px solid #263a55;background:#111f34;border-radius:13px;padding:12px}.sidebottom b{font-size:12px}.sidebottom p{margin:4px 0 0;color:var(--muted);font-size:11px}
+main{min-width:0;padding:23px clamp(15px,3vw,38px) 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.mobilebrand{display:none;align-items:center;gap:9px;font-weight:900}.hamb{display:none;background:#172740;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}.topright{display:flex;align-items:center;gap:9px}.datepill,.btn{border:1px solid var(--line);background:#14233a;color:#eaf2ff;border-radius:10px;padding:9px 12px;font-weight:700}.btn.primary{border:0;background:#286fc0;color:white}.btn.small{padding:7px 10px;font-size:12px}.btn.subtle{background:#18283f}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.heading h1{font-size:25px;margin:0;letter-spacing:-.4px}.heading p{margin:4px 0 0;color:var(--muted);font-size:13px}.greeting{font-size:24px;font-weight:850}.greeting span{color:#73b6f7}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{border-radius:15px;padding:15px;border:1px solid #2a405e;min-width:0;background:linear-gradient(145deg,#172a45,#122139)}.stat .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#c2d0e2;font-weight:750}.stat .symbol{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#274467;font-size:17px}.stat strong{display:block;font-size:clamp(18px,2vw,24px);margin-top:9px;letter-spacing:-.4px;overflow-wrap:anywhere}.stat small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.stat.green{border-color:#28664f}.stat.green .symbol{background:#1e6047}.stat.blue{border-color:#2a5883}.stat.blue .symbol{background:#214c78}.stat.purple{border-color:#51416f}.stat.purple .symbol{background:#493c68}.stat.orange{border-color:#6b5135}.stat.orange .symbol{background:#60472d}
+.panel{background:linear-gradient(145deg,#14233a,#101d31);border:1px solid #263a55;border-radius:16px;padding:17px;box-shadow:0 10px 28px #0002;min-width:0}.panel h3{font-size:16px;margin:0}.muted{color:var(--muted)}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 17px}.quick{border:1px solid #2b4566;border-radius:14px;padding:15px 11px;color:white;text-align:center;min-height:108px;background:#172b47}.quick .bigico{font-size:25px;margin-bottom:5px}.quick b{display:block;font-size:14px}.quick small{display:block;font-size:11px;color:#c0cede;margin-top:3px}.q-blue{background:#17395e;border-color:#32689c}.q-purple{background:#30284a;border-color:#62518c}.q-green{background:#183d36;border-color:#39745e}.q-red{background:#482634;border-color:#875064}.q-orange{background:#493722;border-color:#84633c}.q-cyan{background:#173b45;border-color:#36717d}
+.dashgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.breakdown{display:grid;gap:7px;margin-top:13px}.breakrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 11px;border-radius:9px;background:#192a42;font-size:13px}.breakrow b{font-variant-numeric:tabular-nums}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}.empty{padding:26px;text-align:center;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#b6c5d8;font-weight:700}.field input,.field select,.field textarea{width:100%;min-width:0;background:#0b1729;border:1px solid #2b405d;border-radius:9px;color:white;padding:10px 11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4c9bea;box-shadow:0 0 0 3px #368cf51a}.formactions{display:flex;gap:8px;margin-top:13px}.formactions>*{flex:1}.tablebox{overflow:auto;margin-top:11px}table{width:100%;border-collapse:collapse;min-width:640px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #263a55;font-size:12px}th{color:#91a3bb;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td strong{font-size:13px}.tag{display:inline-block;padding:4px 8px;border-radius:25px;background:#203a58;color:#b5d8f8;font-size:10px}.pos{color:#62d5a1;font-weight:850}.neg{color:#ef8292;font-weight:850}.actions{display:flex;gap:5px}.iconbtn{background:#1c304b;color:#eaf2ff;border:1px solid #354e6e;border-radius:7px;padding:5px 8px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:11px 0}.toolbar input{max-width:250px;background:#0b1729;border:1px solid #2b405d;border-radius:9px;padding:9px;color:white}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.notice{background:#162c47;border:1px solid #31577c;border-radius:11px;padding:11px;color:#c3ddf5;font-size:12px;margin-top:12px}.bottomnav{display:none}.overlay{display:none}.stockline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #263a55}.stockline:last-child{border:0}
+@media(max-width:950px){.app{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.dashgrid{grid-template-columns:1fr}}
+@media(max-width:680px){.app{display:block}.side{position:fixed;left:-265px;top:0;width:250px;transition:left .2s;box-shadow:20px 0 45px #0008}.side.open{left:0}.overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:4}.hamb{display:block}.mobilebrand{display:flex}.topbar{margin-bottom:19px}main{padding:13px 12px 92px}.heading h1{font-size:22px}.greeting{font-size:21px}.stats{gap:8px}.stat{padding:11px;border-radius:13px}.stat .symbol{width:30px;height:30px;font-size:15px}.stat strong{font-size:18px}.quickgrid{grid-template-columns:repeat(2,1fr);gap:8px}.quick{min-height:100px;padding:12px 8px}.panel{padding:13px}.two{grid-template-columns:1fr}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));background:#0d192bf2;backdrop-filter:blur(12px);border-top:1px solid #263a55}.bottomnav button{background:none;border:0;color:#9aabc1;font-size:9px;font-weight:700;display:grid;justify-items:center;gap:3px;padding:4px 0}.bottomnav button span{font-size:18px}.bottomnav button.active{color:#75b9fa}.formgrid{gap:9px}.field input,.field select{padding:10px}.toolbar{align-items:stretch;flex-direction:column}.toolbar input{max-width:none;width:100%}.topright .datepill{display:none}}
+@media(max-width:370px){.stat strong{font-size:16px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media print{.side,.topbar,.bottomnav,.formpanel,.actions{display:none!important}.app{display:block}main{padding:0}.page{display:none!important}#dashboard{display:block!important}.panel,.stat{break-inside:avoid}}
+
+/* acabamento Vertex Finance */
+:root{--bg:#081322;--panel:#101f33;--panel2:#172a43;--line:#29415f;--blue:#4b9cff;--green:#35c995}
+body{background:radial-gradient(ellipse at 80% -10%,rgba(52,128,210,.20),transparent 38%),linear-gradient(145deg,#081322,#0b1728 60%,#0a1b2d)}
+.card,.panel,.stat,.formbox,.tablebox{box-shadow:0 12px 35px rgba(0,0,0,.14)}
+button,.btn{transition:transform .16s ease,border-color .16s ease,background .16s ease}
+button:hover,.btn:hover{transform:translateY(-1px);border-color:#4b86c5}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(75,156,255,.35);border-color:#4b9cff}
+.chartpanel{margin-top:18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(23,42,67,.94),rgba(15,29,48,.94));border-radius:16px;padding:18px}
+.charthead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.charthead h3{margin:0;font-size:15px}.charthead small{color:var(--muted)}
+.chartbars{height:180px;display:flex;align-items:end;gap:clamp(5px,1.5vw,14px);padding:8px 4px 0;border-bottom:1px solid var(--line)}
+.chartcol{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px}
+.chartpair{height:145px;width:100%;display:flex;align-items:end;justify-content:center;gap:4px}
+.chartbar{width:min(34%,22px);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#58b4ff,#2879d3)}
+.chartbar.profit{background:linear-gradient(180deg,#53d8a8,#219b76)}
+.chartcol label{font-size:10px;color:var(--muted);white-space:nowrap}
+.chartlegend{display:flex;gap:16px;margin-top:12px;color:var(--muted);font-size:11px}.chartlegend i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:5px}
+.quickrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}.quickrow button{border:1px solid var(--line);background:#172b44;color:#dbe9fa;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:750}
+.insight{border:1px solid rgba(53,201,149,.28);background:rgba(53,201,149,.07);border-radius:13px;padding:13px 15px;margin-top:14px;font-size:12px;color:#b8d9d0}
+@media(max-width:680px){.chartpanel{padding:14px}.chartbars{height:160px}.chartpair{height:125px}}
+
+.profitbox{margin-top:12px;padding:14px;border:1px solid #31577c;background:#10243a;border-radius:12px}
+.profitbox .profitvalue{font-size:22px;font-weight:900;margin:4px 0}
+.profitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.profitmetric{background:#192d46;border-radius:9px;padding:9px}
+.profitmetric small{display:block;color:var(--muted);font-size:10px}
+.profitmetric b{display:block;margin-top:3px;font-size:13px}
+.statuspill{display:inline-block;padding:4px 7px;border-radius:20px;font-size:10px;font-weight:850;margin-top:4px}
+.statusprofit{color:#69ddb0;background:#174a3b}
+.statusloss{color:#ff9aa8;background:#512b36}
+.statuszero{color:#f1c777;background:#4c3c22}
+.profit-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.profit-summary .panel{padding:12px}
+.profit-summary small{display:block;color:var(--muted);font-size:11px}
+.profit-summary b{display:block;font-size:19px;margin-top:4px}
+@media(max-width:680px){.profitgrid{grid-template-columns:1fr 1fr}.profit-summary{gap:6px}.profit-summary .panel{padding:9px}.profit-summary b{font-size:16px}}
+
+/* Tema claro Vertex Finance */
+:root{--bg:#f3f6fb;--panel:#ffffff;--panel2:#f7f9fc;--line:#dce4ef;--txt:#17263b;--muted:#687991;--blue:#1675df;--green:#168653;--purple:#7651bd;--red:#d7475b;--orange:#b87820}
+body{background:#f3f6fb;color:#17263b}
+.side{background:#fff;border-right:1px solid #dce4ef}
+.brand strong{color:#15243a}.brand small{color:#73839a}.navlabel{color:#8492a5}
+.nav button{color:#52647c}.nav button .ico{background:#eef3f9;color:#425a78}
+.nav button.active{background:#e8f2ff;border-color:#b8d7fb;color:#125cae;box-shadow:inset 3px 0 #2185ee}
+.nav button.active .ico{background:#d3e8ff;color:#176ac1}
+.sidebottom{background:#f5f8fc;border-color:#dce4ef}.sidebottom b{color:#263a55}.sidebottom p{color:#718198}
+.panel,.stat{background:#fff;border-color:#dce4ef;box-shadow:0 5px 18px rgba(29,55,90,.06)}
+.stat .topline{color:#52647c}.stat small{color:#74849a}
+.stat.green,.stat.blue,.stat.purple,.stat.orange{border-color:#dce4ef}
+.stat.green .symbol{background:#e3f7ed;color:#168653}.stat.blue .symbol{background:#e5f1ff;color:#1675df}.stat.purple .symbol{background:#f0eaff;color:#7651bd}.stat.orange .symbol{background:#fff2df;color:#b87820}
+.quick{color:#20344e;background:#fff;border-color:#dce4ef}
+.quick small{color:#687991}
+.q-blue,.q-purple,.q-green,.q-red,.q-orange,.q-cyan{background:#fff;border-color:#dce4ef}
+.q-blue .bigico{color:#1675df}.q-purple .bigico{color:#7651bd}.q-green .bigico{color:#168653}.q-red .bigico{color:#d7475b}.q-orange .bigico{color:#b87820}.q-cyan .bigico{color:#168a9a}
+.breakrow,.profitmetric{background:#f3f6fa;color:#263a55}
+.field label{color:#425570}
+.field input,.field select,.field textarea,.toolbar input{background:#fff;border-color:#cbd7e5;color:#17263b}
+.field input::placeholder,.toolbar input::placeholder{color:#91a0b3}
+.btn,.datepill{background:#f2f6fb;border-color:#d5dfeb;color:#30445f}
+.btn.primary{background:#1675df;color:white;border-color:#1675df}
+.btn.subtle{background:#f3f6fa}
+.notice{background:#edf5ff;border-color:#c8def7;color:#345a83}
+.tablebox{background:#fff;border:1px solid #e0e7f0;border-radius:12px}
+th,td{border-bottom-color:#e6ecf3}th{color:#708198}
+.iconbtn{background:#edf4fc;color:#245b96;border-color:#d4e2f2}
+.profitbox{background:#f3f8ff;border-color:#d1e2f6}
+.profitmetric{background:#fff}
+.chartpanel{background:#fff;border-color:#dce4ef}
+.charthead small,.chartcol label,.chartlegend{color:#687991}
+.chartbars{border-bottom-color:#dce4ef}
+.insight{background:#edf8f3;border-color:#c6e8d8;color:#28664d}
+.bottomnav{background:#ffffffed;border-top-color:#dce4ef}
+.bottomnav button{color:#718198}.bottomnav button.active{color:#1675df}
+.datepill{color:#52647c}
+.statusprofit{color:#137b4c;background:#e0f6eb}.statusloss{color:#b82d43;background:#fde8eb}.statuszero{color:#926014;background:#fff2d6}
+.profit-summary .panel{background:#fff}
+.mobilebrand{color:#20344e}
+
+.signup-overlay{position:fixed;inset:0;z-index:20;background:rgba(20,37,60,.52);display:none;align-items:center;justify-content:center;padding:18px}
+.signup-overlay.show{display:flex}
+.signup-card{width:min(100%,430px);background:#fff;color:#17263b;border:1px solid #dce4ef;border-radius:22px;padding:27px;box-shadow:0 25px 80px #17263b35}
+.signup-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(140deg,#287fe0,#27b5c4);display:grid;place-items:center;color:#fff;font-size:27px;font-weight:1000;margin-bottom:15px}
+.signup-kicker{font-size:10px;font-weight:900;letter-spacing:1.7px;color:#1675df}
+.signup-card h1{font-size:25px;margin:5px 0}.signup-card p{color:#687991;font-size:13px;margin:0 0 18px}
+.signup-card label{display:block;font-size:12px;font-weight:750;color:#425570;margin:11px 0 5px}
+.signup-card input{width:100%;padding:12px;border:1px solid #cbd7e5;border-radius:10px;background:#fff;color:#17263b}
+.signup-card button{width:100%;margin-top:17px;padding:12px;border:0;border-radius:10px;background:#1675df;color:#fff;font-weight:850}
+.signup-card small{display:block;margin-top:13px;color:#7b899b;font-size:10px;line-height:1.45}
+.channel{display:inline-flex;align-items:center;gap:7px;font-weight:750;white-space:nowrap}
+.channel-logo{width:25px;height:25px;border-radius:8px;display:inline-grid;place-items:center;font-size:12px;font-weight:1000;color:white}
+.channel-shopee{background:#ee6b27}.channel-tiktok{background:#111;color:#fff;text-shadow:1px 1px #ef3157,-1px -1px #29d5e5}.channel-ml{background:#ffe15a;color:#29466c;border-radius:50%}
+.channel-direct{background:#178c65}.channel-other{background:#73839a}
+
+/* VERTEX FINANCE — tema escuro */
+:root{--bg:#080e19;--panel:#111b2b;--panel2:#172337;--line:#26364d;--txt:#edf4ff;--muted:#91a2ba;--blue:#368cf5;--green:#35bd83;--purple:#9b7bea;--red:#f06b7b;--orange:#e7a64c}
+body{background:#080e19;color:#edf4ff}
+.side{background:#0b1422;border-right:1px solid #26364d}
+.brand strong{color:#f4f7ff}.brand small{color:#91a2ba}
+.nav button{color:#b8c6d9}.nav button .ico{background:#17263a;color:#b9cbe2}
+.nav button.active{background:#142c49;border-color:#24558a;color:#fff;box-shadow:inset 3px 0 #368cf5}
+.nav button.active .ico{background:#1d4776;color:#fff}
+.sidebottom{background:#111d2e;border-color:#26364d}.sidebottom b{color:#d8e7fa}.sidebottom p{color:#91a2ba}
+main{background:#080e19}
+.topbar{background:#080e19}
+.panel,.stat,.chartpanel{background:#111b2b;border-color:#26364d;box-shadow:0 8px 24px #0003;color:#edf4ff}
+.stat .topline{color:#c3d0e1}.stat small{color:#91a2ba}
+.stat.green,.stat.blue,.stat.purple,.stat.orange,.stat.yellow{border-color:#26364d}
+.stat.blue .symbol{background:#17365b;color:#58a5ff}
+.stat.yellow .symbol{background:#49381a;color:#f2c45e}
+.stat.green .symbol{background:#143d31;color:#52d69b}
+.stat.purple .symbol{background:#32264e;color:#b69af5}
+.stat.orange .symbol{background:#49311b;color:#f1b768}
+.quick{color:#eaf2ff;background:#111b2b;border-color:#26364d}
+.quick small{color:#91a2ba}
+.q-blue,.q-purple,.q-green,.q-red,.q-orange,.q-cyan{background:#111b2b;border-color:#26364d}
+.breakrow,.profitmetric{background:#172337;color:#e2ebf7}
+.field label{color:#c4d2e4}
+.field input,.field select,.field textarea,.toolbar input{background:#0b1524;border-color:#344760;color:#edf4ff}
+.field input::placeholder,.toolbar input::placeholder{color:#71839d}
+.btn,.datepill{background:#17263a;border-color:#344760;color:#dce8f8}
+.btn.primary{background:#1675df;color:white;border-color:#1675df}
+.btn.subtle{background:#17263a}
+.notice{background:#142b45;border-color:#28527b;color:#b8d8ff}
+.tablebox{background:#0e1929;border:1px solid #26364d;border-radius:12px}
+th,td{border-bottom-color:#26364d}th{color:#91a2ba}
+.iconbtn{background:#172a42;color:#c5ddfb;border-color:#344c6b}
+.profitbox{background:#10243a;border-color:#31577c}
+.profitmetric{background:#172b43}
+.chartpanel{background:#111b2b;border-color:#26364d}
+.charthead small,.chartcol label,.chartlegend{color:#91a2ba}
+.chartbars{border-bottom-color:#26364d}
+.insight{background:#102d29;border-color:#1d5948;color:#a9e8cf}
+.bottomnav{background:#0b1422ed;border-top-color:#26364d}
+.bottomnav button{color:#91a2ba}.bottomnav button.active{color:#58a5ff}
+.datepill{color:#c5d5e8}
+.statusprofit{color:#68e0aa;background:#123c30}.statusloss{color:#ff9aa8;background:#4a202c}.statuszero{color:#f1c777;background:#49391c}
+.profit-summary .panel{background:#111b2b}
+.signup-card{background:#111b2b;color:#edf4ff;border-color:#26364d}
+.signup-card p,.signup-card small{color:#91a2ba}
+.signup-card label{color:#c4d2e4}
+.signup-card input{background:#0b1524;border-color:#344760;color:#edf4ff}
+.greeting{color:#edf4ff}.heading p,.muted{color:#91a2ba}
+.market-logos{display:flex;gap:5px;margin-top:7px}
+.mlogo{width:19px;height:19px;border-radius:6px;display:inline-grid;place-items:center;color:white;font-size:11px;font-weight:950}
+.mlogo.shopee{background:#ee6b27}.mlogo.tiktok{background:#050505;border:1px solid #405064;text-shadow:1px 1px #ef3157,-1px -1px #29d5e5}.mlogo.mercado{background:#ffe15a;color:#29466c;font-size:8px}
+.channel-logo{box-shadow:0 0 0 1px #ffffff18}
+.stat.yellow .symbol{background:#49381a;color:#f2c45e}
+.platform-comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.platform-card{background:#172337;border:1px solid #2a3c55;border-radius:12px;padding:13px;min-width:0}
+.platform-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin-bottom:12px}
+.platform-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.platform-values small{display:block;color:#91a2ba;font-size:10px}
+.platform-values b{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.platform-track{height:7px;border-radius:10px;background:#26364d;margin-top:12px;overflow:hidden}
+.platform-track span{display:block;height:100%;border-radius:10px;background:#368cf5}
+.platform-track.profit span{background:#35bd83}
+@media(max-width:650px){.platform-comparison{grid-template-columns:1fr}.platform-values{grid-template-columns:1fr 1fr}}
+
+.dashboard-orders{width:100%;margin:18px 0}.dashboard-orders .tablebox{width:100%;overflow-x:auto}.dashboard-orders table{width:100%;min-width:760px}.dashboard-orders .charthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.profit-table-panel{margin:16px 0}.profit-table-panel table{width:100%}.profit-table-panel th,.profit-table-panel td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+</style></head>
+<body>
+
+<div class="signup-overlay" id="signupOverlay">
+ <div class="signup-card">
+  <div class="signup-mark">🛒</div>
+  <div class="signup-kicker">VERTEX FINANCE</div>
+  <h1>Vamos começar?</h1>
+  <p>Cadastre seu perfil para personalizar seu painel de gestão.</p>
+  <form id="signupForm">
+   <label for="signupName">Seu nome</label><input id="signupName" required maxlength="60" placeholder="Como podemos chamar você?">
+   <label for="signupStore">Nome da sua loja</label><input id="signupStore" required maxlength="60" placeholder="Ex.: Vertex Studio">
+   <label for="signupEmail">E-mail (opcional)</label><input id="signupEmail" type="email" placeholder="voce@email.com">
+   <button type="submit">Entrar no meu painel</button>
+  </form>
+  <small>Cadastro local neste navegador. Seus dados não são enviados para um servidor.</small>
+ </div>
+</div>
+
+<div class="overlay" id="overlay"></div><div class="app">
+<aside class="side" id="side"><div class="brand"><div class="mark">🛒</div><div><strong>VERTEX <span>FINANCE</span></strong><small>Controle de pedidos</small><div class="market-logos"><span class="mlogo shopee">S</span><span class="mlogo tiktok">♪</span><span class="mlogo mercado">ML</span></div></div></div>
+<div class="navlabel">MENU PRINCIPAL</div><nav class="nav">
+<button class="active" data-page="dashboard"><span class="ico">⌂</span> Visão geral</button>
+<button data-page="orders"><span class="ico">🛒</span> Pedidos</button>
+<button data-page="products"><span class="ico">▣</span> Produtos</button>
+<button data-page="costs"><span class="ico">◈</span> Custos</button>
+<button data-page="stock"><span class="ico">▤</span> Estoque</button>
+<button data-page="reports"><span class="ico">▥</span> Relatórios</button>
+<button data-page="settings"><span class="ico">⚙</span> Configurações</button>
+</nav><div class="sidebottom"><b>● Dados salvos neste aparelho</b><p>Faça backup regularmente para manter seus registros seguros.</p></div></aside>
+<main><header class="topbar"><div class="mobilebrand"><button class="hamb" id="hamb">☰</button><div class="mark" style="width:32px;height:32px;font-size:17px">🛒</div> Vertex Finance</div><div class="topright"><span class="datepill" id="today"></span><button class="btn small" id="backup">↓ Backup</button></div></header>
+
+<section class="page active" id="dashboard"><div class="heading"><div><div class="greeting">Olá! <span>Bem-vindo ao seu painel.</span></div><p>Veja como está o financeiro da sua operação.</p></div></div>
+<div class="stats">
+<div class="stat blue"><div class="topline">Faturamento <span class="symbol">↗</span></div><strong id="dashRevenue">R$ 0,00</strong><small>Vendas registradas</small></div>
+<div class="stat yellow"><div class="topline">Custos totais <span class="symbol">▱</span></div><strong id="dashCosts">R$ 0,00</strong><small>Despesas e taxas</small></div>
+<div class="stat green"><div class="topline">Lucro líquido <span class="symbol">▥</span></div><strong id="dashProfit">R$ 0,00</strong><small>Após todos os custos</small></div>
+<div class="stat purple"><div class="topline">Pedidos <span class="symbol">▣</span></div><strong id="dashOrders">0</strong><small>Pedidos cadastrados</small></div>
+</div>
+<div class="quickgrid">
+<button class="quick q-blue" data-go="orders"><div class="bigico">🛒</div><b>Pedidos</b><small>Cadastrar e gerenciar</small></button>
+<button class="quick q-purple" data-go="products"><div class="bigico">▣</div><b>Produtos</b><small>Placas, kits e chips</small></button>
+<button class="quick q-green" data-go="costs"><div class="bigico">◈</div><b>Custos</b><small>Produção, embalagem e Ads</small></button>
+<button class="quick q-red" data-go="reports"><div class="bigico">▥</div><b>Relatórios</b><small>Vendas, lucro e despesas</small></button>
+<button class="quick q-orange" data-go="settings"><div class="bigico">⚙</div><b>Configurações</b><small>Dados e backup</small></button>
+<button class="quick q-cyan" data-go="stock"><div class="bigico">▤</div><b>Estoque</b><small>Entradas e saídas de materiais</small></button>
+</div>
+<div class="panel dashboard-orders"><div class="charthead"><div><h3>Histórico de pedidos</h3><small>Acompanhe suas vendas, custos, lucro e margem.</small></div><span class="tag" id="dashboardOrderCount">0 pedidos</span></div><div class="tablebox"><table><thead><tr><th>Pedido</th><th>Canal</th><th>Venda</th><th>Custos</th><th>Lucro</th><th>Margem</th><th>Resultado</th></tr></thead><tbody id="dashboardOrderRows"></tbody></table><div class="empty" id="dashboardOrdersEmpty">Nenhum pedido cadastrado.</div></div></div>
+<div class="panel"><h3>Resumo financeiro</h3><div class="breakdown" id="breakdown"></div></div>
+</section>
+
+<section class="page" id="orders"><div class="heading"><div><h1>Pedidos</h1><p>Registre cada venda e acompanhe o lucro de cada pedido.</p></div><div class="quickrow"><button id="exportOrders">⇩ Exportar CSV</button><button class="btn primary" id="newOrder">＋ Novo pedido</button></div></div>
+<div class="two"><div class="panel formpanel" id="orderPanel"><h3 id="orderFormTitle">Cadastrar pedido</h3><p class="muted" style="font-size:12px;margin:4px 0 14px">Informe a venda e os custos associados.</p><form id="orderForm"><div class="formgrid">
+<div class="field"><label>Data</label><input id="oDate" type="date" required></div><div class="field"><label>Canal</label><select id="oChannel"><option>Shopee</option><option>TikTok Shop</option><option>Mercado Livre</option><option>Venda direta</option><option>Outro</option></select></div>
+<div class="field full"><label>Nome / identificação</label><input id="oName" placeholder="Ex.: Kit 20 placas NFC"></div>
+<div class="field full"><label>Produto cadastrado</label><select id="oProduct"><option value="">Selecione um produto salvo...</option></select><small class="muted">Escolha um produto já cadastrado. O preço e o custo unitário serão preenchidos automaticamente.</small></div>
+<div class="field"><label>Valor recebido (R$)</label><input id="oSale" type="number" min="0" step=".01" required placeholder="104,00"></div><div class="field"><label>Quantidade</label><input id="oQty" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label>Produção / placas / chips</label><input id="oProduction" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Embalagem</label><input id="oPackaging" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Anúncios / Ads</label><input id="oAds" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Taxas / comissão</label><input id="oFees" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Frete pago por você</label><input id="oShipping" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Outros custos</label><input id="oOther" type="number" min="0" step=".01" value="0"></div>
+<div class="field full"><label>Observações</label><input id="oNotes" placeholder="Opcional"></div>
+</div><div class="notice">Lucro calculado automaticamente: valor recebido menos produção, embalagem, anúncios, taxas, frete e outros custos.</div>
+<div class="profitbox" id="orderProfitPreview"><small class="muted">RESULTADO DESTE PEDIDO (ESTIMATIVA)</small><div class="profitvalue" id="previewProfit">R$ 0,00</div><span class="statuspill statuszero" id="previewStatus">Preencha os valores</span><div class="profitgrid"><div class="profitmetric"><small>Custos totais</small><b id="previewCosts">R$ 0,00</b></div><div class="profitmetric"><small>Margem</small><b id="previewMargin">0%</b></div><div class="profitmetric"><small>Para empatar</small><b id="previewBreakEven">R$ 0,00</b></div></div></div><div class="formactions"><button class="btn primary" type="submit" id="saveOrder">Salvar pedido</button><button class="btn subtle" type="button" id="cancelOrder" hidden>Cancelar</button></div></form></div>
+<div class="panel profit-table-panel"><h3>Resumo de pedidos</h3><div class="tablebox"><table><thead><tr><th>Indicador</th><th>Quantidade</th><th>Margem média</th></tr></thead><tbody><tr><td><strong>Pedidos com lucro</strong></td><td class="pos" id="profitableCount">0</td><td class="pos" id="averageMargin">0%</td></tr></tbody></table></div></div><div class="panel"><h3>Histórico de pedidos</h3><div class="toolbar"><input id="orderSearch" placeholder="Buscar pedido ou canal..."><span class="tag" id="orderCount">0 pedidos</span></div><div class="tablebox"><table><thead><tr><th>Pedido</th><th>Canal</th><th>Venda</th><th>Custos</th><th>Lucro</th><th>Margem</th><th>Resultado</th><th>Ações</th></tr></thead><tbody id="orderRows"></tbody></table><div class="empty" id="ordersEmpty">Nenhum pedido cadastrado.</div></div></div></div>
+</section>
+
+<section class="page" id="products"><div class="heading"><div><h1>Produtos e estoque</h1><p>Cadastre seus produtos e acompanhe quantidades e custo unitário.</p></div></div>
+<div class="two"><div class="panel"><h3 id="productTitle">Cadastrar produto</h3><form id="productForm" style="margin-top:13px"><div class="formgrid"><div class="field full"><label>Nome do produto</label><input id="pName" required placeholder="Ex.: Placa NFC Wi-Fi"></div><div class="field"><label>Categoria</label><select id="pCategory"><option>Placa Wi-Fi</option><option>Placa Instagram</option><option>Placa Google</option><option>Placa WhatsApp</option><option>Placa Pix</option><option>Kit</option><option>Chip NFC</option><option>Embalagem</option><option>Outro</option></select></div><div class="field"><label>Custo unitário (R$)</label><input id="pCost" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Quantidade em estoque</label><input id="pStock" type="number" min="0" step="1" value="0"></div><div class="field"><label>Preço de venda (R$)</label><input id="pPrice" type="number" min="0" step=".01" value="0"></div></div><div class="formactions"><button class="btn primary" type="submit" id="saveProduct">Salvar produto</button><button class="btn subtle" type="button" id="cancelProduct" hidden>Cancelar</button></div></form></div>
+<div class="panel"><h3>Resumo do estoque</h3><div class="breakdown" id="stockSummary"></div><div class="notice">O cadastro de produtos é independente dos pedidos. Atualize o estoque quando receber ou utilizar materiais.</div></div></div>
+<div class="panel" style="margin-top:13px"><h3>Produtos cadastrados</h3><div class="tablebox"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Custo un.</th><th>Preço</th><th>Ações</th></tr></thead><tbody id="productRows"></tbody></table><div class="empty" id="productsEmpty">Nenhum produto cadastrado.</div></div></div>
+</section>
+
+<section class="page" id="costs"><div class="heading"><div><h1>Custos e despesas</h1><p>Registre gastos que não estejam vinculados a um pedido específico.</p></div></div>
+<div class="two"><div class="panel"><h3>Adicionar despesa</h3><form id="costForm" style="margin-top:13px"><div class="formgrid"><div class="field"><label>Data</label><input id="cDate" type="date" required></div><div class="field"><label>Categoria</label><select id="cCategory"><option>Produção</option><option>Embalagem</option><option>Anúncios / Ads</option><option>Taxas</option><option>Frete</option><option>Equipamentos</option><option>Outros</option></select></div><div class="field full"><label>Descrição</label><input id="cDesc" required placeholder="Ex.: Compra de caixas"></div><div class="field full"><label>Valor (R$)</label><input id="cAmount" type="number" min="0" step=".01" required></div></div><div class="formactions"><button class="btn primary">Salvar despesa</button></div></form></div>
+<div class="panel"><h3>Total de despesas avulsas</h3><div style="font-size:29px;font-weight:850;margin:12px 0" id="costTotal">R$ 0,00</div><p class="muted" style="font-size:12px">Despesas registradas nesta seção entram nos relatórios e no lucro geral, além dos custos lançados diretamente nos pedidos.</p></div></div>
+<div class="panel" style="margin-top:13px"><h3>Despesas registradas</h3><div class="tablebox"><table><thead><tr><th>Data</th><th>Categoria</th><th>Descrição</th><th>Valor</th><th>Ação</th></tr></thead><tbody id="costRows"></tbody></table><div class="empty" id="costEmpty">Nenhuma despesa avulsa cadastrada.</div></div></div>
+</section>
+
+<section class="page" id="stock"><div class="heading"><div><h1>Estoque</h1><p>Controle entradas, saídas e saldo de placas, chips e materiais.</p></div></div>
+<div class="stats"><div class="stat blue"><div class="topline">Produtos cadastrados</div><strong id="stockProducts">0</strong></div><div class="stat green"><div class="topline">Unidades disponíveis</div><strong id="stockUnits">0</strong></div><div class="stat purple"><div class="topline">Valor em estoque</div><strong id="stockValue">R$ 0,00</strong></div><div class="stat orange"><div class="topline">Itens com estoque baixo</div><strong id="stockLow">0</strong></div></div>
+<div class="two"><div class="panel"><h3>Movimentar estoque</h3><form id="stockForm" style="margin-top:13px"><div class="formgrid"><div class="field full"><label>Produto</label><select id="stockProduct" required></select></div><div class="field"><label>Tipo de movimentação</label><select id="stockType"><option value="in">Entrada</option><option value="out">Saída</option></select></div><div class="field"><label>Quantidade</label><input id="stockQty" type="number" min="1" step="1" value="1" required></div><div class="field full"><label>Motivo / observação</label><input id="stockNote" placeholder="Ex.: compra de chips / produção de pedidos"></div></div><div class="formactions"><button class="btn primary">Salvar movimentação</button></div></form><div class="notice">A movimentação atualiza automaticamente a quantidade cadastrada do produto.</div></div>
+<div class="panel"><h3>Saldo atual</h3><div id="stockList" class="breakdown"></div></div></div>
+<div class="panel" style="margin-top:13px"><h3>Últimas movimentações</h3><div class="tablebox"><table><thead><tr><th>Data</th><th>Produto</th><th>Movimento</th><th>Quantidade</th><th>Observação</th></tr></thead><tbody id="stockMoves"></tbody></table><div class="empty" id="stockMovesEmpty">Nenhuma movimentação registrada.</div></div></div>
+</section>
+
+<section class="page" id="reports"><div class="heading"><div><h1>Relatórios</h1><p>Visão consolidada das vendas, custos e resultado.</p></div><button class="btn" onclick="window.print()">Imprimir</button></div>
+<div class="stats"><div class="stat blue"><div class="topline">Faturamento</div><strong id="rRevenue">R$ 0,00</strong></div><div class="stat yellow"><div class="topline">Custos dos pedidos</div><strong id="rOrderCosts">R$ 0,00</strong></div><div class="stat orange"><div class="topline">Despesas avulsas</div><strong id="rExtraCosts">R$ 0,00</strong></div><div class="stat green"><div class="topline">Lucro após despesas</div><strong id="rProfit">R$ 0,00</strong></div></div>
+<div class="panel"><h3>Detalhamento por categoria</h3><div id="reportBreakdown" class="breakdown"></div></div>
+</section>
+
+<section class="page" id="settings"><div class="heading"><div><h1>Configurações</h1><p>Personalize o controle e gerencie seus dados.</p></div></div>
+<div class="two"><div class="panel"><h3>Dados da loja</h3><form id="settingsForm" style="margin-top:13px"><div class="field"><label>Nome da empresa / loja</label><input id="storeName" value="Vertex Studio"></div><div class="field" style="margin-top:10px"><label>Meta mensal de faturamento (R$)</label><input id="goal" type="number" min="0" step=".01" value="0"></div><div class="formactions"><button class="btn primary">Salvar configurações</button></div></form></div>
+<div class="panel"><h3>Backup e restauração</h3><p class="muted" style="font-size:12px">Exporte seus pedidos, produtos e despesas para um arquivo. Você pode importar esse arquivo neste ou em outro aparelho.</p><div class="formactions"><button class="btn primary" id="backup2">↓ Exportar backup</button><button class="btn" id="restore">↑ Restaurar backup</button></div><input id="restoreFile" type="file" accept="application/json" hidden><div class="notice">Os dados ficam armazenados localmente no navegador deste aparelho. Backup não é sincronização automática entre dispositivos.</div></div></div>
+</section>
+</main>
+</div>
+<nav class="bottomnav"><button class="active" data-page="dashboard"><span>⌂</span>Início</button><button data-page="orders"><span>🛒</span>Pedidos</button><button data-page="products"><span>▣</span>Produtos</button><button data-page="reports"><span>▥</span>Relatórios</button><button data-page="settings"><span>⚙</span>Ajustes</button></nav>
+
+<script>
+const KEY='vertexFinance_v2';let data={orders:[],products:[],expenses:[],movements:[],settings:{storeName:'Vertex Studio',goal:0}},editOrder=null,editProduct=null;
+const $=id=>document.getElementById(id),fmt=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),val=id=>Math.max(0,Number($(id).value)||0),today=()=>new Date().toISOString().slice(0,10);
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)data={...data,...x,movements:Array.isArray(x.movements)?x.movements:[]}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function br(d){if(!d)return'—';let [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
+function cost(o){return ['production','packaging','ads','fees','shipping','other'].reduce((s,k)=>s+(+o[k]||0),0)}
+function net(o){return (+o.sale||0)-cost(o)}
+function orderStatus(o){let n=net(o);return n>0?'<span class="statuspill statusprofit">LUCRO</span>':n<0?'<span class="statuspill statusloss">PREJUÍZO</span>':'<span class="statuspill statuszero">EMPATE</span>'}
+function margin(o){return (+o.sale||0)>0?net(o)/(+o.sale)*100:0}
+function updateOrderPreview(){
+ let sale=val('oSale'),total=['oProduction','oPackaging','oAds','oFees','oShipping','oOther'].reduce((a,id)=>a+val(id),0),profit=sale-total,pct=sale>0?profit/sale*100:0;
+ $('previewProfit').textContent=fmt(profit);$('previewCosts').textContent=fmt(total);$('previewMargin').textContent=pct.toFixed(1).replace('.',',')+'%';$('previewBreakEven').textContent=fmt(total);
+ let st=$('previewStatus');st.className='statuspill '+(profit>0?'statusprofit':profit<0?'statusloss':'statuszero');st.textContent=sale<=0?'Preencha o valor recebido':profit>0?'VOCÊ ESTÁ GANHANDO':profit<0?'ATENÇÃO: VOCÊ ESTÁ PERDENDO':'NO ZERO A ZERO';
+ $('previewProfit').className='profitvalue '+(profit>=0?'pos':'neg');
+}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('side').classList.remove('open');$('overlay').classList.remove('show');if(page==='orders')renderOrders();if(page==='products')renderProducts();if(page==='costs')renderCosts();if(page==='stock')renderStock();if(page==='reports')renderReports()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('hamb').onclick=()=>{$('side').classList.add('open');$('overlay').classList.add('show')};$('overlay').onclick=()=>{$('side').classList.remove('open');$('overlay').classList.remove('show')};
+function downloadBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vertex-finance-backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('backup').onclick=$('backup2').onclick=downloadBackup;$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.orders)||!Array.isArray(x.products)||!Array.isArray(x.expenses))throw 0;if(!Array.isArray(x.movements))x.movements=[];if(!Array.isArray(x.movements))x.movements=[];if(confirm('Restaurar backup? Os dados atuais serão substituídos.')){data=x;save();renderAll();alert('Backup restaurado.')}}catch(_){alert('Arquivo de backup inválido.')}e.target.value=''};
+
+function renderMonthlyChart(){
+ const now=new Date(),months=[];
+ for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:d.toLocaleDateString('pt-BR',{month:'short'}),revenue:0,profit:0})}
+ months.forEach(m=>{let os=data.orders.filter(o=>(o.date||'').slice(0,7)===m.key),ex=data.expenses.filter(e=>(e.date||'').slice(0,7)===m.key).reduce((a,e)=>a+(+e.amount||0),0);m.revenue=os.reduce((a,o)=>a+(+o.sale||0),0);m.profit=m.revenue-os.reduce((a,o)=>a+cost(o),0)-ex});
+ let max=Math.max(1,...months.map(m=>m.revenue));
+ $('monthlyChart').innerHTML=months.map(m=>`<div class="chartcol"><div class="chartpair"><div class="chartbar" title="Faturamento: ${fmt(m.revenue)}" style="height:${Math.max(3,m.revenue/max*100)}%"></div><div class="chartbar profit" title="Lucro: ${fmt(m.profit)}" style="height:${Math.max(3,Math.max(0,m.profit)/max*100)}%"></div></div><label>${m.label}</label></div>`).join('');
+ let best=[...months].sort((a,b)=>b.profit-a.profit)[0],total=months.reduce((a,m)=>a+m.profit,0);
+ $('businessInsight').textContent=months.some(m=>m.revenue)?`Nos últimos 6 meses, seu resultado acumulado foi ${fmt(total)}. Melhor mês no período: ${best.label} (${fmt(best.profit)} de lucro estimado).`:'Assim que você registrar vendas, o gráfico mostrará faturamento e lucro mês a mês.';
+}
+
+function renderPlatformComparison(){
+ const channels=[
+  {key:'Shopee',cls:'shopee',mark:'S',name:'Shopee'},
+  {key:'TikTok Shop',cls:'tiktok',mark:'♪',name:'TikTok Shop'},
+  {key:'Mercado Livre',cls:'mercado',mark:'ML',name:'Mercado Livre'}
+ ];
+ const rows=channels.map(c=>{
+  const os=data.orders.filter(o=>String(o.channel||'').toLowerCase()===c.key.toLowerCase());
+  return {...c,revenue:os.reduce((a,o)=>a+(+o.sale||0),0),profit:os.reduce((a,o)=>a+net(o),0),count:os.length};
+ });
+ const max=Math.max(1,...rows.map(r=>r.revenue));
+ $('platformComparison').innerHTML=rows.map(r=>`<div class="platform-card"><div class="platform-title"><i class="channel-logo channel-${r.cls}">${r.mark}</i>${r.name}</div><div class="platform-values"><div><small>Faturamento</small><b>${fmt(r.revenue)}</b></div><div><small>Lucro</small><b class="${r.profit>=0?'pos':'neg'}">${r.profit>0?'+':''}${fmt(r.profit)}</b></div><div><small>Pedidos</small><b>${r.count}</b></div><div><small>Margem</small><b>${r.revenue>0?(r.profit/r.revenue*100).toFixed(1).replace('.',','):'0,0'}%</b></div></div><div class="platform-track"><span style="width:${r.revenue/max*100}%"></span></div><div class="platform-track profit"><span style="width:${Math.max(0,r.profit)/max*100}%"></span></div></div>`).join('');
+}
+
+function exportOrdersCSV(){
+ const rows=[['Data','Pedido/Cliente','Canal','Venda','Quantidade','Produção','Embalagem','Ads','Taxas','Frete','Outros','Lucro']];
+ data.orders.forEach(o=>rows.push([o.date,o.name,o.channel,o.sale,o.qty,o.production,o.packaging,o.ads,o.fees,o.shipping,o.other,net(o)]));
+ const csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\n');
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='vertex-finance-pedidos.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+
+$('exportOrders').onclick=exportOrdersCSV;
+function renderDashboard(){let rev=data.orders.reduce((s,o)=>s+(+o.sale||0),0),oc=data.orders.reduce((s,o)=>s+cost(o),0),ex=data.expenses.reduce((s,o)=>s+(+o.amount||0),0),profit=rev-oc-ex;
+$('dashRevenue').textContent=fmt(rev);$('dashCosts').textContent=fmt(oc+ex);$('dashProfit').textContent=fmt(profit);$('dashOrders').textContent=data.orders.length;
+let categories=[['Produção',data.orders.reduce((s,o)=>s+(+o.production||0),0)+sumExp('Produção'),'#4b9be8'],['Embalagens',data.orders.reduce((s,o)=>s+(+o.packaging||0),0)+sumExp('Embalagem'),'#8f78ce'],['Anúncios / Ads',data.orders.reduce((s,o)=>s+(+o.ads||0),0)+sumExp('Anúncios / Ads'),'#d99a4b'],['Taxas e comissões',data.orders.reduce((s,o)=>s+(+o.fees||0),0)+sumExp('Taxas'),'#d97789'],['Frete',data.orders.reduce((s,o)=>s+(+o.shipping||0),0)+sumExp('Frete'),'#39b9b0'],['Outros',data.orders.reduce((s,o)=>s+(+o.other||0),0)+sumExp('Outros'),'#91a3bb']];
+$('breakdown').innerHTML=`<div class="breakrow"><span>Faturamento</span><b>${fmt(rev)}</b></div>`+categories.map(c=>`<div class="breakrow"><span><i class="dot" style="background:${c[2]}"></i>${c[0]}</span><b>${fmt(c[1])}</b></div>`).join('')+`<div class="breakrow"><b>Lucro líquido</b><b class="${profit>=0?'pos':'neg'}">${fmt(profit)}</b></div>`;
+$('breakdown').innerHTML+=`<div class="breakrow"><span>Pedidos lucrativos</span><b class="pos">${data.orders.filter(o=>net(o)>0).length}</b></div><div class="breakrow"><span>Pedidos com prejuízo</span><b class="neg">${data.orders.filter(o=>net(o)<0).length}</b></div>`;
+let recent=[...data.orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);$('recent').innerHTML=recent.length?recent.map(o=>`<div class="stockline"><div><b>${esc(o.name||'Pedido')}</b><br><small class="muted">${br(o.date)} · ${esc(o.channel)}</small></div><b class="${net(o)>=0?'pos':'neg'}">${fmt(net(o))}</b></div>`).join(''):'<div class="empty">Seus pedidos aparecerão aqui.</div>'
+let dashboardOrders=[...data.orders].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+$('dashboardOrderCount').textContent=dashboardOrders.length+' pedidos';
+$('dashboardOrdersEmpty').style.display=dashboardOrders.length?'none':'block';
+$('dashboardOrderRows').innerHTML=dashboardOrders.map(o=>`<tr><td><strong>${esc(o.name||'Pedido')}</strong>${o.productName?`<br><small>${esc(o.productName)} · qtd. ${o.qty||1}</small>`:''}<br><small class="muted">${br(o.date)}</small></td><td>${channelBadge(o.channel)}</td><td>${fmt(o.sale)}</td><td>${fmt(cost(o))}</td><td class="${net(o)>0?'pos':net(o)<0?'neg':'muted'}">${net(o)>0?'+':''}${fmt(net(o))}</td><td class="${margin(o)>=0?'pos':'neg'}">${margin(o).toFixed(1).replace('.',',')}%</td><td>${orderStatus(o)}</td></tr>`).join('');
+}
+function sumExp(cat){return data.expenses.filter(x=>x.category===cat).reduce((s,x)=>s+(+x.amount||0),0)}
+function channelBadge(ch){let c=String(ch||'').toLowerCase();if(c.includes('shopee'))return '<span class="channel"><i class="channel-logo channel-shopee">S</i>Shopee</span>';if(c.includes('tiktok'))return '<span class="channel"><i class="channel-logo channel-tiktok">♪</i>TikTok Shop</span>';if(c.includes('mercado'))return '<span class="channel"><i class="channel-logo channel-ml">🤝</i>Mercado Livre</span>';if(c.includes('direta'))return '<span class="channel"><i class="channel-logo channel-direct">V</i>Venda direta</span>';return '<span class="channel"><i class="channel-logo channel-other">•</i>'+esc(ch||'Outro')+'</span>'}
+function renderOrders(){let q=$('orderSearch').value.toLowerCase(),arr=[...data.orders].filter(o=>(o.name+' '+o.channel).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));$('orderCount').textContent=arr.length+' pedidos';$('ordersEmpty').style.display=arr.length?'none':'block';let winners=data.orders.filter(o=>net(o)>0),profitable=winners.length,avg=profitable?winners.reduce((a,o)=>a+margin(o),0)/profitable:0;$('profitableCount').textContent=profitable;$('averageMargin').textContent=avg.toFixed(1).replace('.',',')+'%';$('orderRows').innerHTML=arr.map(o=>`<tr><td><strong>${esc(o.name||'Pedido')}</strong>${o.productName?`<br><small>${esc(o.productName)} · qtd. ${o.qty||1}</small>`:''}<br><small class="muted">${br(o.date)}</small></td><td>${channelBadge(o.channel)}</td><td>${fmt(o.sale)}</td><td>${fmt(cost(o))}</td><td class="${net(o)>0?'pos':net(o)<0?'neg':'muted'}">${net(o)>0?'+':''}${fmt(net(o))}</td><td class="${margin(o)>=0?'pos':'neg'}">${margin(o).toFixed(1).replace('.',',')}%</td><td>${orderStatus(o)}</td><td><div class="actions"><button class="iconbtn" data-edit-order="${o.id}">Editar</button><button class="iconbtn" data-del-order="${o.id}">×</button></div></td></tr>`).join('')}
+$('orderSearch').oninput=renderOrders;$('newOrder').onclick=()=>{updateOrderPreview();$('orderPanel').scrollIntoView({behavior:'smooth'});resetOrder()};
+
+function refreshOrderProductOptions(selected=''){
+ const el=$('oProduct');if(!el)return;
+ el.innerHTML='<option value="">Selecione um produto salvo...</option>'+data.products.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.category)}</option>`).join('');
+ if(selected)el.value=selected;
+}
+function applySelectedProduct(){
+ const p=data.products.find(x=>x.id===$('oProduct').value);
+ if(!p){updateOrderPreview();return}
+ const qty=Math.max(1,Number($('oQty').value)||1);
+ $('oSale').value=((+p.price||0)*qty).toFixed(2);
+ $('oProduction').value=((+p.cost||0)*qty).toFixed(2);
+ updateOrderPreview();
+}
+$('oProduct').addEventListener('change',applySelectedProduct);
+$('oQty').addEventListener('input',()=>{if($('oProduct').value)applySelectedProduct();else updateOrderPreview()});
+
+function resetOrder(){ $('orderForm').reset();$('oDate').value=today();['oProduction','oPackaging','oAds','oFees','oShipping','oOther'].forEach(id=>$(id).value=0);$('oQty').value=1;$('oProduct').value='';editOrder=null;$('orderFormTitle').textContent='Cadastrar pedido';$('saveOrder').textContent='Salvar pedido';$('cancelOrder').hidden=true;updateOrderPreview()}
+$('cancelOrder').onclick=resetOrder;
+['oSale','oProduction','oPackaging','oAds','oFees','oShipping','oOther'].forEach(id=>$(id).addEventListener('input',updateOrderPreview));
+$('orderForm').onsubmit=e=>{e.preventDefault();let selectedProduct=data.products.find(p=>p.id===$('oProduct').value),o={id:editOrder||'o'+Date.now(),date:$('oDate').value,channel:$('oChannel').value,name:$('oName').value,productId:selectedProduct?.id||'',productName:selectedProduct?.name||'',productCategory:selectedProduct?.category||'',unitCostSnapshot:selectedProduct?(+selectedProduct.cost||0):null,unitPriceSnapshot:selectedProduct?(+selectedProduct.price||0):null,sale:val('oSale'),qty:val('oQty'),production:val('oProduction'),packaging:val('oPackaging'),ads:val('oAds'),fees:val('oFees'),shipping:val('oShipping'),other:val('oOther'),notes:$('oNotes').value};if(editOrder)data.orders=data.orders.map(x=>x.id===editOrder?o:x);else data.orders.push(o);save();resetOrder();renderAll();go('orders')};
+$('orderRows').onclick=e=>{let id=e.target.dataset.editOrder||e.target.dataset.delOrder;if(!id)return;if(e.target.dataset.delOrder){if(confirm('Excluir este pedido?')){data.orders=data.orders.filter(o=>o.id!==id);save();renderAll()}}else{let o=data.orders.find(x=>x.id===id);editOrder=id;let map={date:'oDate',channel:'oChannel',name:'oName',sale:'oSale',qty:'oQty',production:'oProduction',packaging:'oPackaging',ads:'oAds',fees:'oFees',shipping:'oShipping',other:'oOther',notes:'oNotes'};Object.entries(map).forEach(([k,v])=>$(v).value=o[k]??'');refreshOrderProductOptions(o.productId||'');$('orderFormTitle').textContent='Editar pedido';$('saveOrder').textContent='Salvar alterações';$('cancelOrder').hidden=false;$('orderPanel').scrollIntoView({behavior:'smooth'})}};
+function renderProducts(){let arr=data.products;refreshOrderProductOptions($('oProduct')?.value||'');$('productsEmpty').style.display=arr.length?'none':'block';$('productRows').innerHTML=arr.map(p=>`<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(p.category)}</td><td>${p.stock}</td><td>${fmt(p.cost)}</td><td>${fmt(p.price)}</td><td><div class="actions"><button class="iconbtn" data-edit-product="${p.id}">Editar</button><button class="iconbtn" data-del-product="${p.id}">×</button></div></td></tr>`).join('');let units=arr.reduce((s,p)=>s+(+p.stock||0),0),inventory=arr.reduce((s,p)=>s+(+p.stock||0)*(+p.cost||0),0);$('stockSummary').innerHTML=`<div class="breakrow"><span>Produtos cadastrados</span><b>${arr.length}</b></div><div class="breakrow"><span>Unidades em estoque</span><b>${units}</b></div><div class="breakrow"><span>Valor de custo do estoque</span><b>${fmt(inventory)}</b></div>`}
+function resetProduct(){$('productForm').reset();$('pCost').value=0;$('pStock').value=0;$('pPrice').value=0;editProduct=null;$('productTitle').textContent='Cadastrar produto';$('saveProduct').textContent='Salvar produto';$('cancelProduct').hidden=true}
+$('cancelProduct').onclick=resetProduct;$('productForm').onsubmit=e=>{e.preventDefault();let p={id:editProduct||'p'+Date.now(),name:$('pName').value,category:$('pCategory').value,cost:val('pCost'),stock:val('pStock'),price:val('pPrice')};if(editProduct)data.products=data.products.map(x=>x.id===editProduct?p:x);else data.products.push(p);save();resetProduct();renderProducts();renderOrders()};
+$('productRows').onclick=e=>{let id=e.target.dataset.editProduct||e.target.dataset.delProduct;if(!id)return;if(e.target.dataset.delProduct){if(confirm('Excluir produto?')){data.products=data.products.filter(p=>p.id!==id);save();renderProducts();renderOrders()}}else{let p=data.products.find(x=>x.id===id);editProduct=id;$('pName').value=p.name;$('pCategory').value=p.category;$('pCost').value=p.cost;$('pStock').value=p.stock;$('pPrice').value=p.price;$('productTitle').textContent='Editar produto';$('saveProduct').textContent='Salvar alterações';$('cancelProduct').hidden=false}};
+$('cDate').value=today();$('costForm').onsubmit=e=>{e.preventDefault();data.expenses.push({id:'e'+Date.now(),date:$('cDate').value,category:$('cCategory').value,desc:$('cDesc').value,amount:val('cAmount')});save();$('costForm').reset();$('cDate').value=today();renderAll()};
+function renderCosts(){let arr=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));$('costTotal').textContent=fmt(arr.reduce((s,x)=>s+x.amount,0));$('costEmpty').style.display=arr.length?'none':'block';$('costRows').innerHTML=arr.map(x=>`<tr><td>${br(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.desc)}</td><td>${fmt(x.amount)}</td><td><button class="iconbtn" data-del-expense="${x.id}">Excluir</button></td></tr>`).join('')}
+$('costRows').onclick=e=>{let id=e.target.dataset.delExpense;if(id&&confirm('Excluir despesa?')){data.expenses=data.expenses.filter(x=>x.id!==id);save();renderAll()}};
+function renderStock(){let products=data.products;$('stockProducts').textContent=products.length;$('stockUnits').textContent=products.reduce((s,p)=>s+(+p.stock||0),0);$('stockValue').textContent=fmt(products.reduce((s,p)=>s+(+p.stock||0)*(+p.cost||0),0));$('stockLow').textContent=products.filter(p=>(+p.stock||0)<=5).length;
+$('stockProduct').innerHTML=products.length?products.map(p=>`<option value="${p.id}">${esc(p.name)} — saldo ${p.stock}</option>`).join(''):'<option value="">Cadastre um produto primeiro</option>';
+$('stockList').innerHTML=products.length?products.map(p=>`<div class="breakrow"><span>${esc(p.name)}</span><b>${p.stock} un.</b></div>`).join(''):'<div class="empty">Cadastre produtos para controlar o estoque.</div>';
+let moves=[...(data.movements||[])].reverse().slice(0,30);$('stockMovesEmpty').style.display=moves.length?'none':'block';$('stockMoves').innerHTML=moves.map(m=>`<tr><td>${br(m.date)}</td><td>${esc(m.productName)}</td><td><span class="tag">${m.type==='in'?'Entrada':'Saída'}</span></td><td class="${m.type==='in'?'pos':'neg'}">${m.type==='in'?'+':'−'}${m.qty}</td><td>${esc(m.note||'—')}</td></tr>`).join('')}
+$('stockForm').onsubmit=e=>{e.preventDefault();let p=data.products.find(x=>x.id===$('stockProduct').value),qty=Math.max(1,Number($('stockQty').value)||1),type=$('stockType').value;if(!p){alert('Cadastre um produto antes de movimentar o estoque.');return}if(type==='out'&&qty>(+p.stock||0)){alert('A quantidade de saída é maior que o estoque disponível.');return}p.stock=(+p.stock||0)+(type==='in'?qty:-qty);data.movements=data.movements||[];data.movements.push({id:'m'+Date.now(),date:today(),productId:p.id,productName:p.name,type,qty,note:$('stockNote').value});save();$('stockForm').reset();$('stockQty').value=1;renderAll();renderStock()};
+function renderReports(){let rev=data.orders.reduce((s,o)=>s+(+o.sale||0),0),oc=data.orders.reduce((s,o)=>s+cost(o),0),ex=data.expenses.reduce((s,o)=>s+(+o.amount||0),0);$('rRevenue').textContent=fmt(rev);$('rOrderCosts').textContent=fmt(oc);$('rExtraCosts').textContent=fmt(ex);$('rProfit').textContent=fmt(rev-oc-ex);let cats=['Produção','Embalagem','Anúncios / Ads','Taxas','Frete','Equipamentos','Outros'];$('reportBreakdown').innerHTML=cats.map(c=>{let orderKey={'Produção':'production','Embalagem':'packaging','Anúncios / Ads':'ads','Taxas':'fees','Frete':'shipping'}[c];let n=data.expenses.filter(x=>x.category===c).reduce((s,x)=>s+x.amount,0)+(orderKey?data.orders.reduce((s,o)=>s+(+o[orderKey]||0),0):0);return `<div class="breakrow"><span>${c}</span><b>${fmt(n)}</b></div>`}).join('')}
+$('settingsForm').onsubmit=e=>{e.preventDefault();data.settings={storeName:$('storeName').value,goal:val('goal')};save();alert('Configurações salvas.')};
+function renderAll(){renderDashboard();renderMonthlyChart();renderPlatformComparison();renderOrders();renderProducts();renderCosts();renderStock();renderReports();$('today').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});$('storeName').value=data.settings.storeName||'Vertex Studio';$('goal').value=data.settings.goal||0}
+load();$('oDate').value=today();refreshOrderProductOptions();renderAll();updateOrderPreview();
+const PROFILE_KEY='vertexFinanceProfile_v1';
+function initProfile(){
+ let profile=null;try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null')}catch(e){}
+ if(!profile){$('signupOverlay').classList.add('show');$('signupStore').value=data.settings.storeName||'Vertex Studio';}
+ else applyProfile(profile);
+}
+function applyProfile(profile){
+ let store=profile.store||'Vertex Studio';
+ data.settings={...(data.settings||{}),storeName:store};save();
+ $('storeName').value=store;
+ let greeting=document.querySelector('.greeting');
+ if(greeting)greeting.innerHTML='Olá, <span>'+esc(profile.name||'')+'</span>! Bem-vindo ao seu painel.';
+}
+$('signupForm').onsubmit=e=>{
+ e.preventDefault();
+ let profile={name:$('signupName').value.trim(),store:$('signupStore').value.trim(),email:$('signupEmail').value.trim()};
+ if(!profile.name||!profile.store)return;
+ localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+ $('signupOverlay').classList.remove('show');applyProfile(profile);renderAll();
+};
+initProfile();
+</script></body></html>
